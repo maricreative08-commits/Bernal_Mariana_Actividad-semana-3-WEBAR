@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Urban | Gorra de béisbol en WebAR</title>
+  <title>Parfum Éternel | Perfumes para mujer</title>
 
   <script
     type="module"
@@ -15,10 +15,14 @@
 
   <style>
     :root {
-      --color-principal: #000000;
-      --color-secundario: #ffffff;
-      --color-gris: #eeeeee;
-      --color-promocion: #d71920;
+      --rosa: #d9a6b3;
+      --rosa-claro: #f8e9ed;
+      --crema: #fffaf7;
+      --vino: #6d3045;
+      --dorado: #b88a5a;
+      --texto: #3b2930;
+      --blanco: #ffffff;
+      --gris: #756b6f;
     }
 
     * {
@@ -29,223 +33,553 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background-color: var(--color-secundario);
-      color: var(--color-principal);
+      background: var(--crema);
+      color: var(--texto);
       line-height: 1.6;
     }
 
     header {
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      padding: 20px;
+      background:
+        linear-gradient(
+          135deg,
+          #6d3045,
+          #a85f76,
+          #d9a6b3
+        );
+      color: white;
       text-align: center;
+      padding: 55px 20px 45px;
     }
 
-    header h1 {
-      font-size: 2rem;
+    .marca {
+      font-family: Georgia, serif;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .submarca {
+      font-size: 1.1rem;
       letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.95;
     }
 
-    main {
-      width: min(1100px, 92%);
-      margin: 35px auto;
+    .contenedor {
+      width: min(1150px, 92%);
+      margin: auto;
     }
 
-    .producto {
+    .hero {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 35px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 45px;
       align-items: center;
+      padding: 60px 0;
     }
 
-    .visor {
-      min-height: 500px;
-      background-color: var(--color-gris);
-      border-radius: 18px;
-      overflow: hidden;
+    .visor-contenedor {
+      background: linear-gradient(145deg, #ffffff, #f6e7eb);
+      border-radius: 30px;
+      padding: 25px;
+      box-shadow: 0 20px 50px rgba(109, 48, 69, 0.15);
     }
 
     model-viewer {
       width: 100%;
-      height: 500px;
-      background-color: var(--color-gris);
+      height: 520px;
+      background: transparent;
+      border-radius: 20px;
     }
 
-    .ar-button {
-      position: absolute;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      border: none;
+    .info h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--vino);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: var(--rosa-claro);
+      color: var(--vino);
+      padding: 8px 16px;
       border-radius: 30px;
-      padding: 14px 24px;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      font-size: 1rem;
+      font-size: 0.85rem;
       font-weight: bold;
-      cursor: pointer;
-    }
-
-    .informacion h2 {
-      font-size: 2.3rem;
-      margin-bottom: 15px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
     }
 
     .descripcion {
-      font-size: 1.05rem;
-      margin-bottom: 20px;
+      color: var(--gris);
+      font-size: 1.08rem;
+      margin-bottom: 25px;
     }
 
     .beneficios {
-      margin: 20px 0;
-      padding-left: 22px;
+      display: grid;
+      gap: 12px;
+      margin: 25px 0;
     }
 
-    .precio-anterior {
-      color: #666666;
-      font-size: 1.1rem;
+    .beneficio {
+      background: white;
+      border-left: 4px solid var(--rosa);
+      padding: 13px 16px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .perfil {
+      background: #f8e9ed;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 25px 0;
+    }
+
+    .perfil h3 {
+      color: var(--vino);
+      font-family: Georgia, serif;
+      margin-bottom: 8px;
+    }
+
+    .precio {
+      margin: 25px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    }
+
+    .antes {
+      color: #888;
       text-decoration: line-through;
+      font-size: 1.15rem;
     }
 
-    .precio-actual {
-      color: var(--color-promocion);
-      font-size: 2rem;
+    .ahora {
+      color: var(--vino);
+      font-size: clamp(2rem, 5vw, 2.8rem);
       font-weight: bold;
-      margin-bottom: 20px;
+      margin-top: 3px;
     }
 
-    .cta {
+    .ahorro {
       display: inline-block;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
-      padding: 15px 28px;
+      margin-top: 8px;
+      background: var(--vino);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 27px;
       border-radius: 30px;
       text-decoration: none;
       font-weight: bold;
-      transition: opacity 0.2s ease;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
     }
 
-    .cta:hover {
-      opacity: 0.8;
+    .btn-comprar {
+      background: var(--vino);
+      color: white;
+      box-shadow: 0 8px 20px rgba(109, 48, 69, 0.25);
     }
 
-    .qr-section {
-      margin-top: 45px;
-      padding: 30px;
-      background-color: var(--color-gris);
-      border-radius: 18px;
+    .btn-comprar:hover {
+      background: #512334;
+      transform: translateY(-2px);
+    }
+
+    .btn-ar {
+      background: white;
+      color: var(--vino);
+      border: 2px solid var(--vino);
+    }
+
+    .btn-ar:hover {
+      background: var(--rosa-claro);
+    }
+
+    .seccion {
+      padding: 65px 0;
+    }
+
+    .seccion-titulo {
       text-align: center;
+      margin-bottom: 35px;
     }
 
-    #qrCode {
-      display: flex;
-      justify-content: center;
-      margin: 20px auto;
+    .seccion-titulo h2 {
+      font-family: Georgia, serif;
+      color: var(--vino);
+      font-size: 2.4rem;
+    }
+
+    .seccion-titulo p {
+      color: var(--gris);
+      margin-top: 8px;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tarjeta {
+      background: white;
+      padding: 28px;
+      text-align: center;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    .icono {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta h3 {
+      color: var(--vino);
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+    }
+
+    .tarjeta p {
+      color: var(--gris);
+      font-size: 0.95rem;
+    }
+
+    .qr-seccion {
+      background: linear-gradient(
+        135deg,
+        #f8e9ed,
+        #fff5ef
+      );
+      border-radius: 30px;
+      text-align: center;
+      padding: 45px 25px;
+      margin-bottom: 60px;
+    }
+
+    .qr-seccion h2 {
+      color: var(--vino);
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .qr-seccion p {
+      color: var(--gris);
+      max-width: 700px;
+      margin: 0 auto 25px;
+    }
+
+    #qrcode {
+      background: white;
+      display: inline-block;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
     }
 
     footer {
-      margin-top: 40px;
-      padding: 25px;
-      background-color: var(--color-principal);
-      color: var(--color-secundario);
+      background: var(--vino);
+      color: white;
       text-align: center;
+      padding: 30px 20px;
     }
 
-    @media (max-width: 800px) {
-      .producto {
+    footer strong {
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+    }
+
+    footer p {
+      margin-top: 8px;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 850px) {
+
+      .hero {
         grid-template-columns: 1fr;
+        padding: 35px 0;
       }
 
-      .visor,
       model-viewer {
-        min-height: 400px;
         height: 400px;
       }
 
-      .informacion h2 {
-        font-size: 1.8rem;
+      .tarjetas {
+        grid-template-columns: 1fr;
+      }
+
+      .info {
+        text-align: center;
+      }
+
+      .acciones {
+        justify-content: center;
+      }
+
+      .perfil {
+        text-align: left;
+      }
+
+      .precio {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      header {
+        padding: 40px 15px;
+      }
+
+      .submarca {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+      }
+
+      .visor-contenedor {
+        padding: 10px;
+      }
+
+      model-viewer {
+        height: 330px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
 </head>
 
 <body>
+
   <header>
-    <h1>URBAN</h1>
-    <p>Estilo urbano en cada detalle</p>
+    <div class="marca">Parfum Éternel</div>
+    <div class="submarca">La esencia de tu elegancia</div>
   </header>
 
-  <main>
-    <section class="producto">
-      <div class="visor">
+  <main class="contenedor">
+
+    <section class="hero">
+
+      <div class="visor-contenedor">
+
         <model-viewer
           src="modelo.glb"
-          alt="Modelo tridimensional de una gorra de béisbol"
-          ar
-          ar-modes="webxr scene-viewer quick-look"
-          ar-placement="floor"
-          ar-scale="auto"
           camera-controls
           auto-rotate
-          shadow-intensity="1.2"
-          exposure="1"
-          touch-action="pan-y">
+          shadow-intensity="1"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          alt="Perfume de la colección Parfum Éternel">
 
-          <button class="ar-button" slot="ar-button" type="button">
+          <button
+            slot="ar-button"
+            class="btn btn-ar">
             Ver en mi espacio
           </button>
+
         </model-viewer>
+
       </div>
 
-      <div class="informacion">
-        <h2>Gorra de béisbol New Era</h2>
+      <div class="info">
+
+        <span class="etiqueta">
+          COLECCIÓN FEMENINA
+        </span>
+
+        <h2>
+          Parfum Éternel
+        </h2>
 
         <p class="descripcion">
-          Gorra de béisbol New Era con estilo urbano, diseño auténtico y
-          ajuste cómodo, ideal para complementar cualquier look casual.
+          Descubre una colección de perfumes femeninos con aromas
+          sofisticados, larga duración y un diseño exclusivo.
+          Encuentra la fragancia perfecta para cada ocasión.
         </p>
 
-        <ul class="beneficios">
-          <li>Diseño urbano y deportivo.</li>
-          <li>Ajuste cómodo para uso diario.</li>
-          <li>Ideal para jóvenes amantes de la moda y el béisbol.</li>
-        </ul>
+        <div class="beneficios">
 
-        <p class="precio-anterior">Antes: $250.000 COP</p>
-        <p class="precio-actual">Hoy: $199.900 COP</p>
+          <div class="beneficio">
+            ✨ Aroma sofisticado para complementar tu estilo.
+          </div>
 
-        <a
-          class="cta"
-          href="https://www.neweracap.com.co/gorra-new-york-yankees-mlb-seasonal-colors-9forty-ajustable-negro-new-era-60691059/p?gad_source=1&amp;gad_campaignid=22638798699&amp;gbraid=0AAAAAquPgKnLAepCxjOdNtb7NCYkAKN0L&amp;gclid=CjwKCAjw1bvTBhBbEiwAzbP8L4BPLSy9BilzN4juYugwU1Wxrk7-EiDTupRrDJ1xneXeGuHZGMCsohoCJYcQAvD_BwE"
-          target="_blank"
-          rel="noopener noreferrer">
-          Comprar ahora
-        </a>
+          <div class="beneficio">
+            🌸 Una experiencia femenina y elegante.
+          </div>
+
+          <div class="beneficio">
+            💎 Diseño exclusivo para una presentación especial.
+          </div>
+
+          <div class="beneficio">
+            🕊️ Una fragancia pensada para diferentes ocasiones.
+          </div>
+
+        </div>
+
+        <div class="perfil">
+
+          <h3>Perfil de la fragancia</h3>
+
+          <p>
+            Una propuesta olfativa sofisticada y femenina,
+            pensada para quienes buscan una fragancia especial,
+            elegante y de larga duración.
+          </p>
+
+        </div>
+
+        <div class="precio">
+
+          <div class="antes">
+            Antes: $420.000 COP
+          </div>
+
+          <div class="ahora">
+            Ahora: $289.900 COP
+          </div>
+
+          <span class="ahorro">
+            Precio especial
+          </span>
+
+        </div>
+
+        <div class="acciones">
+
+          <a
+            href="https://www.co.faces.com/perfumes/mujer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-comprar">
+            Comprar ahora
+          </a>
+
+        </div>
+
       </div>
+
     </section>
 
-    <section class="qr-section">
-      <h2>Explora la gorra desde tu celular</h2>
+    <section class="seccion">
+
+      <div class="seccion-titulo">
+
+        <h2>Una experiencia más allá del perfume</h2>
+
+        <p>
+          Conoce Parfum Éternel desde tu computador o celular.
+        </p>
+
+      </div>
+
+      <div class="tarjetas">
+
+        <div class="tarjeta">
+
+          <div class="icono">🌷</div>
+
+          <h3>Elegancia</h3>
+
+          <p>
+            Una identidad visual delicada y sofisticada
+            inspirada en la perfumería femenina.
+          </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+          <div class="icono">✨</div>
+
+          <h3>Diseño exclusivo</h3>
+
+          <p>
+            Presentamos el producto de una manera visual,
+            moderna y atractiva.
+          </p>
+
+        </div>
+
+        <div class="tarjeta">
+
+          <div class="icono">📱</div>
+
+          <h3>Realidad aumentada</h3>
+
+          <p>
+            Explora el producto en 3D y pruébalo en tu espacio
+            desde un dispositivo compatible.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="qr-seccion">
+
+      <h2>Explora Parfum Éternel desde tu celular</h2>
+
       <p>
-        Escanea el código QR para abrir la experiencia y usar la realidad
-        aumentada desde un dispositivo compatible.
+        Escanea este código QR para abrir la experiencia WebAR
+        desde tu teléfono. El código utiliza la URL pública
+        de esta página automáticamente.
       </p>
 
-      <div id="qrCode"></div>
+      <div id="qrcode"></div>
+
     </section>
+
   </main>
 
   <footer>
-    <p>Urban · Experiencia comercial WebAR</p>
+
+    <strong>Parfum Éternel</strong>
+
+    <p>
+      Perfumes para mujer · Elegancia en cada esencia
+    </p>
+
   </footer>
 
   <script>
-    new QRCode(document.querySelector("#qrCode"), {
+    new QRCode(document.getElementById("qrcode"), {
       text: window.location.href,
-      width: 180,
-      height: 180,
+      width: 190,
+      height: 190,
+      colorDark: "#6d3045",
+      colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.H
     });
   </script>
+
 </body>
 </html>
